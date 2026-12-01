@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarvestHands — Help the helpers</title>
+<meta name="description" content="HarvestHands helps local nonprofits share urgent needs, fill volunteer shifts, and thank every donor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23c2410c' d='M32 6c10 8 16 18 16 28a16 16 0 0 1-32 0C16 24 22 14 32 6z'/></svg>">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" data-route="home">
+    <svg viewBox="0 0 40 40" class="logo" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#7c2d12"/>
+      <path d="M20 8c6 5 9 11 9 16a9 9 0 0 1-18 0c0-5 3-11 9-16z" fill="#fb923c"/>
+      <path d="M20 14v18M20 22l-4-3M20 26l4-3" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span>Harvest<b>Hands</b></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#needs" data-route="needs">Needs</a>
+    <a href="#volunteer" data-route="volunteer">Volunteer</a>
+    <a href="#post" data-route="post">Post a Need</a>
+    <a href="#thanks" data-route="thanks">Thank-You Studio</a>
+    <a href="#impact" data-route="impact">Impact</a>
+  </nav>
+  <a class="btn btn-primary btn-sm" href="#needs" data-route="needs">Give now</a>
+</header>
+
+<main id="app">
+
+<!-- HOME -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">🍂 Season of gratitude</span>
+      <h1>Help the people<br>who <em>help everyone.</em></h1>
+      <p class="lead">HarvestHands gives local nonprofits one place to share urgent needs, fill volunteer shifts, and say a real thank-you to every supporter.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#needs" data-route="needs">See urgent needs</a>
+        <a class="btn btn-ghost" href="#post" data-route="post">I'm a nonprofit →</a>
+      </div>
+      <div class="stat-strip">
+        <div><strong data-count="meals">0</strong><span>meals funded</span></div>
+        <div><strong data-count="hours">0</strong><span>volunteer hours</span></div>
+        <div><strong data-count="orgs">0</strong><span>nonprofits helped</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="float-card fc1"><span class="fc-emoji">🥫</span><div><b>Canned food</b><div class="mini-bar"><i style="width:78%"></i></div><small>78% of 500 cans</small></div></div>
+      <div class="float-card fc2"><span class="fc-emoji">🧥</span><div><b>Winter coats</b><div class="mini-bar"><i style="width:52%"></i></div><small>52% of 200 coats</small></div></div>
+      <div class="float-card fc3"><span class="fc-emoji">💌</span><div><b>Thank-you sent</b><br><small>to Maya R. · just now</small></div></div>
+      <div class="hero-circle"></div>
+      <svg class="hero-leaf l1" viewBox="0 0 40 40"><path d="M20 2c10 8 14 18 10 28-6 6-14 6-20 0C6 20 10 10 20 2z" fill="#ea580c"/></svg>
+      <svg class="hero-leaf l2" viewBox="0 0 40 40"><path d="M20 2c10 8 14 18 10 28-6 6-14 6-20 0C6 20 10 10 20 2z" fill="#b45309"/></svg>
+      <svg class="hero-leaf l3" viewBox="0 0 40 40"><path d="M20 2c10 8 14 18 10 28-6 6-14 6-20 0C6 20 10 10 20 2z" fill="#9f1239"/></svg>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>Most urgent right now</h2><a href="#needs" data-route="needs">View all needs →</a></div>
+  <div class="grid cards" id="featured"></div>
+
+  <div class="section-head"><h2>How it works</h2></div>
+  <div class="steps">
+    <div class="step"><span>1</span><h3>Nonprofits post needs</h3><p>Food, coats, supplies or funds — with a goal, a deadline and an urgency level.</p></div>
+    <div class="step"><span>2</span><h3>Neighbors give or show up</h3><p>Pledge in two clicks or grab an open volunteer shift. Progress updates instantly.</p></div>
+    <div class="step"><span>3</span><h3>Everyone gets thanked</h3><p>The Thank-You Studio turns every gift into a personal card, and the Impact page tells the story.</p></div>
+  </div>
+</section>
+
+<!-- NEEDS -->
+<section class="view" id="view-needs">
+  <div class="page-head">
+    <div><h1>Needs board</h1><p class="muted">Real needs from local nonprofits. Every pledge moves the bar.</p></div>
+    <div class="search"><input id="needSearch" type="search" placeholder="Search needs or nonprofits…" aria-label="Search needs"></div>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="catChips"></div>
+    <select id="sortNeeds" aria-label="Sort needs">
+      <option value="urgent">Most urgent</option>
+      <option value="deadline">Deadline soonest</option>
+      <option value="progress">Closest to goal</option>
+    </select>
+  </div>
+  <div class="grid cards" id="needsGrid"></div>
+</section>
+
+<!-- VOLUNTEER -->
+<section class="view" id="view-volunteer">
+  <div class="page-head">
+    <div><h1>Volunteer shifts</h1><p class="muted">Pick a day, find a shift, show up. No group-chat chaos.</p></div>
+    <div class="pill-note" id="myShiftsNote">You have <b>0</b> shifts booked</div>
+  </div>
+  <div class="days" id="dayStrip"></div>
+  <div class="shift-list" id="shiftList"></div>
+</section>
+
+<!-- POST -->
+<section class="view" id="view-post">
+  <div class="page-head">
+    <div><h1>Post a need</h1><p class="muted">For nonprofit staff. Goes live on the board right away.</p></div>
+  </div>
+  <div class="post-layout">
+    <form class="panel form" id="postForm" autocomplete="off">
+      <label>Nonprofit name<input name="org" required placeholder="e.g. Riverside Food Pantry"></label>
+      <label>What do you need?<input name="title" required placeholder="e.g. Thanksgiving turkeys"></label>
+      <div class="row">
+        <label>Category<select name="category" id="postCategory"></select></label>
+        <label>Urgency
+          <select name="urgency"><option value="high">🔴 High</option><option value="medium" selected>🟠 Medium</option><option value="low">🟢 Low</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Goal<input name="goal" type="number" min="1" required placeholder="150"></label>
+        <label>Unit<input name="unit" required placeholder="turkeys"></label>
+        <label>Deadline<input name="deadline" type="date" required></label>
+      </div>
+      <label>Short description<textarea name="desc" rows="3" placeholder="Who will this help?"></textarea></label>
+      <button class="btn btn-primary" type="submit">Publish need</button>
+    </form>
+    <div class="preview">
+      <div class="preview-label">Live preview</div>
+      <div id="postPreview"></div>
+      <div class="tip">💡 Needs with a clear goal and deadline get funded <b>2× faster</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- THANKS -->
+<section class="view" id="view-thanks">
+  <div class="page-head">
+    <div><h1>Thank-You Studio</h1><p class="muted">Turn every gift into a personal thank-you card in seconds.</p></div>
+  </div>
+  <div class="studio">
+    <div class="panel form">
+      <label>Recent supporter<select id="tyDonation"></select></label>
+      <label>Donor name<input id="tyName" value="Maya R."></label>
+      <label>From<input id="tyOrg" value="Riverside Food Pantry"></label>
+      <label>Message
+        <textarea id="tyMsg" rows="4"></textarea>
+      </label>
+      <div class="templates" id="tyTemplates"></div>
+      <div class="themes" id="tyThemes"></div>
+      <div class="studio-actions">
+        <button class="btn btn-primary" id="tyDownload">⬇ Download card</button>
+        <button class="btn btn-ghost" id="tyCopy">Copy message</button>
+      </div>
+    </div>
+    <div class="card-stage"><canvas id="tyCanvas" width="1200" height="800"></canvas></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="view" id="view-impact">
+  <div class="page-head">
+    <div><h1>Impact</h1><p class="muted">The story behind every gift — ready for your next grant report.</p></div>
+    <button class="btn btn-ghost" id="exportCsv">⬇ Export report (CSV)</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="impact-grid">
+    <div class="panel">
+      <h3>Weekly giving <small class="muted">— pledges per week</small></h3>
+      <div class="chart" id="lineChart"></div>
+    </div>
+    <div class="panel">
+      <h3>Progress by category <small class="muted">— % of goals met</small></h3>
+      <div class="chart" id="barChart"></div>
+    </div>
+    <div class="panel">
+      <h3>Live activity</h3>
+      <ul class="feed" id="feed"></ul>
+    </div>
+    <div class="panel">
+      <h3>Nonprofits helped</h3>
+      <ol class="leader" id="leader"></ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Made with 🧡 for the Thanksgiving Thank-You Hackathon · Works offline · No account needed · Data stays in your browser</footer>
+
+<!-- Pledge modal -->
+<div class="modal" id="pledgeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="pm-head"><span class="pm-emoji" id="pmEmoji">🥫</span><div><small id="pmOrg"></small><h3 id="pmTitle"></h3></div></div>
+    <div class="pm-progress"><div class="bar"><i id="pmBar"></i></div><span id="pmPct"></span></div>
+    <div class="q">How many <span id="pmUnit"></span>?</div>
+    <div class="amounts" id="pmAmounts"></div>
+    <label class="lbl">Your name<input id="pmName" value="Maya R."></label>
+    <label class="lbl">Note to the team (optional)<input id="pmNote" placeholder="Happy Thanksgiving!"></label>
+    <button class="btn btn-primary wide" id="pmConfirm">Pledge</button>
+  </div>
+</div>
+
+<!-- Shift modal -->
+<div class="modal" id="shiftModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+    <button class="x" data-close aria-label="Close">×</button>
+    <small id="smOrg" class="muted"></small>
+    <h3 id="smTitle"></h3>
+    <p id="smWhen" class="muted"></p>
+    <label class="lbl">Your name<input id="smName" value="Leo T."></label>
+    <label class="lbl">Email<input id="smEmail" type="email" value="leo@example.com"></label>
+    <button class="btn btn-primary wide" id="smConfirm">Sign me up</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="chart-tip" id="chartTip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
